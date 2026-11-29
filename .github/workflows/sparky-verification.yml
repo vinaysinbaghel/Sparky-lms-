@@ -63,9 +63,7 @@ jobs:
           coverage: none
 
       - name: Validate composer.json & lockfile
-        run: |
-          composer update --lock --no-install --no-scripts --ignore-platform-reqs
-          composer validate --check-lock --no-check-all
+        run: composer validate --check-lock --no-check-all
 
       - name: Install Composer Dependencies
         run: composer install --no-dev --no-scripts --prefer-dist --no-interaction --no-progress --optimize-autoloader --ignore-platform-reqs
