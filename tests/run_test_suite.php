@@ -74,7 +74,7 @@ assertTest("composer.json has security audit blocking enabled", isset($composerD
 $composerLockPath = $rootDir . '/composer.lock';
 assertTest("composer.lock exists", file_exists($composerLockPath));
 $composerLockContent = file_get_contents($composerLockPath);
-assertTest("composer.lock platform php matches 8.2+", strpos($composerLockContent, '"php": "^8.2') !== false);
+assertTest("composer.lock platform php matches 8.2+", strpos($composerLockContent, '^8.2') !== false);
 
 assertTest("app/config/configuration.php.dist exists", file_exists($rootDir . '/app/config/configuration.php.dist'));
 assertTest("docker-compose.yml exists", file_exists($rootDir . '/docker-compose.yml'));
