@@ -1,6 +1,6 @@
 # Sparky LMS — Enterprise Learning Management System
 
-[![PHP Version](https://img.shields.io/badge/PHP-8.1%20|%208.2%20|%208.3-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%20|%208.3-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Database](https://img.shields.io/badge/Database-MariaDB%2010.6+%20|%20MySQL%208.0-003545?logo=mariadb&logoColor=white)](https://mariadb.org/)
 [![Web Server](https://img.shields.io/badge/Web%20Server-Nginx%201.20+-009639?logo=nginx&logoColor=white)](https://nginx.org/)
 [![Cache & Session](https://img.shields.io/badge/Cache%20%26%20Session-Redis%206.0+-DC382D?logo=redis&logoColor=white)](https://redis.io/)
@@ -76,7 +76,7 @@ Sparky LMS follows a scalable, decoupled architecture designed for high concurre
 | Component | Minimum Version | Recommended Version | Purpose |
 | :--- | :--- | :--- | :--- |
 | **Operating System** | Ubuntu 22.04 LTS / Debian 12 | Ubuntu 24.04 LTS / Debian 12 | Enterprise host environment |
-| **PHP** | PHP 8.1 | **PHP 8.3** | Core application engine |
+| **PHP** | PHP 8.2 | **PHP 8.3** | Core application engine |
 | **Web Server** | Nginx 1.18+ / Apache 2.4 | **Nginx 1.24+** | Reverse proxy, FastCGI, HTTP 206 video seeking |
 | **Database** | MariaDB 10.6+ / MySQL 8.0+ | **MariaDB 11.4** | utf8mb4 storage engine |
 | **In-Memory Cache** | Redis 6.0+ | **Redis 7.2** | User session management and object caching |
@@ -163,13 +163,20 @@ Secure the database installation and create the Sparky database:
 sudo mysql_secure_installation
 ```
 
-Log in to MariaDB and create the database and user:
+Generate a strong, cryptographically secure password for the database user:
+```bash
+SPARKY_DB_PASSWORD=$(openssl rand -base64 24)
+echo "Generated Database Password: ${SPARKY_DB_PASSWORD}"
+```
+
+Log in to MariaDB and provision the database and user using the generated secret:
 ```sql
 sudo mariadb -u root -p
 ```
 ```sql
 CREATE DATABASE sparky_lms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'sparky_user'@'localhost' IDENTIFIED BY 'Strong_Secure_Password_Here!';
+-- Replace <generated_db_password> with your generated SPARKY_DB_PASSWORD:
+CREATE USER 'sparky_user'@'localhost' IDENTIFIED BY '<generated_db_password>';
 GRANT ALL PRIVILEGES ON sparky_lms.* TO 'sparky_user'@'localhost';
 FLUSH PRIVILEGES;
 EXIT;
@@ -184,10 +191,16 @@ Install the Redis server:
 sudo apt install -y redis-server
 ```
 
-Edit `/etc/redis/redis.conf` to configure safe, dedicated session persistence:
+Generate a cryptographically secure random authentication token for Redis:
+```bash
+SPARKY_REDIS_PASSWORD=$(openssl rand -base64 24)
+echo "Generated Redis Password: ${SPARKY_REDIS_PASSWORD}"
+```
+
+Edit `/etc/redis/redis.conf` to configure safe, dedicated session persistence and authentication:
 ```conf
 supervised systemd
-requirepass Strong_Secure_Redis_Password_Here!
+requirepass <generated_redis_password>
 maxmemory 512mb
 maxmemory-policy noeviction
 save 900 1
@@ -199,7 +212,8 @@ Restart and verify Redis:
 ```bash
 sudo systemctl restart redis-server
 sudo systemctl enable redis-server
-redis-cli -a Strong_Secure_Redis_Password_Here! ping
+# Verify authentication using your generated password:
+redis-cli -a "${SPARKY_REDIS_PASSWORD}" ping
 # Output: PONG
 ```
 
@@ -221,20 +235,25 @@ chmod 640 app/config/configuration.php
 sudo chown www-data:www-data app/config/configuration.php
 ```
 
-Set up environment variables in `/etc/environment` or via a `.env` loader:
+Generate the mandatory 64-character hex application signing key:
 ```bash
-sudo bash -c 'cat >> /etc/environment <<EOF
-DB_HOST="127.0.0.1"
-DB_PORT="3306"
-DB_NAME="sparky_lms"
-DB_USER="sparky_user"
-DB_PASSWORD="Strong_Secure_Password_Here!"
-APP_HOST="learn.yourdomain.com"
-REDIS_HOST="127.0.0.1"
-REDIS_PORT="6379"
-REDIS_PASSWORD="Strong_Secure_Redis_Password_Here!"
-SECURITY_KEY="$(openssl rand -hex 32)"
-EOF'
+SPARKY_SECURITY_KEY=$(openssl rand -hex 32)
+```
+
+Configure environment variables in `/etc/environment` or via your systemd service environment:
+```bash
+sudo bash -c "cat >> /etc/environment <<EOF
+DB_HOST=\"127.0.0.1\"
+DB_PORT=\"3306\"
+DB_NAME=\"sparky_lms\"
+DB_USER=\"sparky_user\"
+DB_PASSWORD=\"${SPARKY_DB_PASSWORD}\"
+APP_HOST=\"learn.yourdomain.com\"
+REDIS_HOST=\"127.0.0.1\"
+REDIS_PORT=\"6379\"
+REDIS_PASSWORD=\"${SPARKY_REDIS_PASSWORD}\"
+SECURITY_KEY=\"${SPARKY_SECURITY_KEY}\"
+EOF"
 ```
 
 ---
@@ -454,7 +473,8 @@ To handle high student concurrency safely, route PHP sessions directly to Redis 
 Edit `/etc/php/8.3/fpm/pool.d/www.conf`:
 ```ini
 php_value[session.save_handler] = redis
-php_value[session.save_path] = "tcp://127.0.0.1:6379?auth=Strong_Secure_Redis_Password_Here!&prefix=sparky_sess:&timeout=2.0"
+; Replace <generated_redis_password> with your generated SPARKY_REDIS_PASSWORD:
+php_value[session.save_path] = "tcp://127.0.0.1:6379?auth=<generated_redis_password>&prefix=sparky_sess:&timeout=2.0"
 ```
 
 Restart PHP-FPM:

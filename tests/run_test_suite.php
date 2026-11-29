@@ -48,7 +48,7 @@ echo "Target Root: " . $rootDir . "\n\n";
 // 1. ENVIRONMENT & PHP RUNTIME CONTRACT
 // -----------------------------------------------------------------------------
 echo "--- 1. PHP Runtime & Dependency Contract ---\n";
-assertTest("PHP Version >= 8.1 (Current: " . PHP_VERSION . ")", version_compare(PHP_VERSION, '8.1.0', '>='));
+assertTest("PHP Version >= 8.2 (Current: " . PHP_VERSION . ")", version_compare(PHP_VERSION, '8.2.0', '>='));
 assertTest("Extension: cURL loaded", extension_loaded('curl'));
 assertTest("Extension: FileInfo loaded", extension_loaded('fileinfo'));
 assertTest("Extension: GD loaded", extension_loaded('gd'));
@@ -67,14 +67,14 @@ assertTest("composer.json exists", file_exists($composerJsonPath));
 
 $composerData = json_decode(file_get_contents($composerJsonPath), true);
 assertTest("composer.json is valid JSON", is_array($composerData));
-assertTest("composer.json declares PHP 8.1+ contract", isset($composerData['require']['php']) && strpos($composerData['require']['php'], '^8.1') !== false);
-assertTest("composer.json pins platform PHP to 8.3", isset($composerData['config']['platform']['php']) && version_compare($composerData['config']['platform']['php'], '8.1.0', '>='));
+assertTest("composer.json declares PHP 8.2+ contract", isset($composerData['require']['php']) && strpos($composerData['require']['php'], '^8.2') !== false);
+assertTest("composer.json pins platform PHP to 8.3", isset($composerData['config']['platform']['php']) && version_compare($composerData['config']['platform']['php'], '8.3.0', '>='));
 assertTest("composer.json has security audit blocking enabled", isset($composerData['config']['audit']['block-insecure']) && $composerData['config']['audit']['block-insecure'] === true);
 
 $composerLockPath = $rootDir . '/composer.lock';
 assertTest("composer.lock exists", file_exists($composerLockPath));
 $composerLockContent = file_get_contents($composerLockPath);
-assertTest("composer.lock platform php matches 8.1+", strpos($composerLockContent, '"php": "^8.1') !== false);
+assertTest("composer.lock platform php matches 8.2+", strpos($composerLockContent, '"php": "^8.2') !== false);
 
 assertTest("app/config/configuration.php.dist exists", file_exists($rootDir . '/app/config/configuration.php.dist'));
 assertTest("docker-compose.yml exists", file_exists($rootDir . '/docker-compose.yml'));

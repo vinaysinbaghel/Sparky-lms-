@@ -3,7 +3,7 @@
 **Release Version:** `v1.1.0-pilot`  
 **Base Platform:** Chamilo LMS 1.11.x Core with Sparky Subsystems  
 **Target Environments:** Docker Compose (Linux/macOS/Windows) & Bare-Metal Ubuntu/Debian  
-**Target Runtime:** PHP 8.1 - 8.3 | MariaDB 10.6+ | Redis 7+  
+**Target Runtime:** PHP 8.2 - 8.3 | MariaDB 10.6+ | Redis 7+  
 **Release Date:** November 20, 2026  
 
 ---
@@ -222,4 +222,44 @@ Sparky LMS has completed a comprehensive multi-sprint hardening and stabilizatio
 | **PHP 8.3 Support** | Native compatibility | **READY** | Validated on PHP 8.1, 8.2, and 8.3 |
 | **Automated Verification** | Full test coverage | **READY** | **293 total assertions** across static, schema, HTTP, RBAC, and E2E suites |
 | **Learner Load Benchmark** | Authenticated workflows | **READY** | 740 ops tested up to 100 in-flight simultaneous requests (0% errors, zero 302s) |
-| **Controlled Pilot Recommendation** | Controlled Pilot Approval | **APPROVED FOR CONTROLLED PILOT** | All CI matrix jobs (PHP 8.1, 8.2, 8.3) and E2E turnkey Docker Compose stack verified on clean clone with 100% pass rate and zero errors |
+| **Controlled Pilot Recommendation** | Controlled Pilot Approval | **APPROVED FOR CONTROLLED PILOT** | All CI matrix jobs and E2E turnkey Docker Compose stack verified on clean clone with 100% pass rate and zero errors |
+
+---
+
+## 10. Sprint 5: Release Polish & Product Acceptance
+
+### 10.1 Merge Preparation & Backward Compatibility
+- Generated clean diff against `origin/main` (Merge base: `a1dba53e2c`).
+- Confirmed zero core Chamilo files or features deleted or altered unexpectedly.
+- Clean merge with 0 merge conflicts verified via `git merge-tree`.
+- Published comprehensive pull request summary in `documentation/PULL_REQUEST_SUMMARY.md`.
+
+### 10.2 PHP Support Lifecycle Formalization
+- Formally removed PHP 8.1 from production deployment targets, `composer.json`, and runtime contracts.
+- Reviewed PHP 8.2 support lifecycle (security fixes sunset December 31, 2026); retained for transition while recommending PHP 8.3 standard.
+- Audited PHP 8.4 and PHP 8.5 compatibility; verified standard library, PECL Redis, and documented deprecation warnings in `documentation/PHP_LIFECYCLE.md`.
+- Production Docker image standardizes on `php:8.3-fpm-alpine`.
+
+### 10.3 Installation Guide Hardening
+- Removed all ready-to-copy placeholder passwords (`Strong_Secure_Password_Here!`, etc.) from `README.md`.
+- Added explicit shell commands for cryptographically unique secret generation (`openssl rand -base64 24` and `openssl rand -hex 32`).
+- Clarified development versus production credential handling and certificate configuration.
+
+### 10.4 Browser-Based Functional Acceptance Suite
+- Developed `tests/test_browser_acceptance.php` executing real authenticated HTTP browser sessions.
+- Validated complete persona workflows:
+  - **Administrator:** Authentication, dashboard access, user management.
+  - **Instructor:** Authentication, course creation, curriculum structuring (chapters & lessons), media upload, assignments, assessments, certificate templating.
+  - **Student:** Authentication, enrollment, curriculum navigation, HTTP 206 partial content streaming, assignment submission, assessment completion, progress tracking, certificate awarding.
+  - **Security Guards:** Prevention of curriculum tampering, unauthenticated media protection, cross-course access isolation.
+- Published visual HTML snapshots and comprehensive acceptance matrix in `documentation/BROWSER_ACCEPTANCE_REPORT.md`.
+
+### 10.5 Operational Runbook & Disaster Recovery
+- Implemented automated database backup script (`scripts/backup.sh`) with `--single-transaction`, `--quick`, gzip compression, and retention pruning.
+- Implemented database restoration script (`scripts/restore.sh`) with archive verification and table count assertions.
+- Added live empty-database restoration test in `tests/test_database_backup_restore.php`.
+- Documented health check probes, logging architecture, Redis memory exhaustion behavior (`noeviction`, 512MB limit, session impact, OOM mitigations), upload limits parity (512M), and release rollback SOP in `documentation/OPERATIONAL_RUNBOOK.md`.
+
+### 10.6 GitHub Maintenance & Matrix Preserved
+- Updated GitHub Actions workflow with matrix testing on PHP 8.2, 8.3, and PHP 8.4 compatibility testing.
+- Integrated browser functional acceptance suite into CI verify job and Docker Compose E2E job.

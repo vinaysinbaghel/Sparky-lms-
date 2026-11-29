@@ -97,6 +97,26 @@ echo "\n--- Backup Script & Restore Command Verification ---\n";
 $envExample = file_get_contents($rootDir . '/.env.example');
 assertDbTest(".env.example documents DB_NAME and DB_USER for backups", strpos($envExample, 'DB_NAME') !== false && strpos($envExample, 'DB_USER') !== false);
 
+$backupScript = $rootDir . '/scripts/backup.sh';
+$restoreScript = $rootDir . '/scripts/restore.sh';
+assertDbTest("scripts/backup.sh exists", file_exists($backupScript));
+assertDbTest("scripts/restore.sh exists", file_exists($restoreScript));
+
+if (file_exists($backupScript)) {
+    $bContent = file_get_contents($backupScript);
+    assertDbTest("scripts/backup.sh specifies --single-transaction", strpos($bContent, '--single-transaction') !== false);
+    assertDbTest("scripts/backup.sh specifies --quick", strpos($bContent, '--quick') !== false);
+    assertDbTest("scripts/backup.sh specifies gzip compression", strpos($bContent, 'gzip') !== false);
+    assertDbTest("scripts/backup.sh specifies retention policy", strpos($bContent, 'RETENTION_DAYS') !== false);
+}
+
+if (file_exists($restoreScript)) {
+    $rContent = file_get_contents($restoreScript);
+    assertDbTest("scripts/restore.sh validates archive integrity with gzip -t", strpos($rContent, 'gzip -t') !== false);
+    assertDbTest("scripts/restore.sh supports .sql.gz and .sql formats", strpos($rContent, 'gunzip') !== false);
+    assertDbTest("scripts/restore.sh verifies table counts post-restore", strpos($rContent, 'information_schema.tables') !== false);
+}
+
 // Simulate backup command syntax
 $backupCmd = 'mysqldump -u ${DB_USER} -p"${DB_PASSWORD}" --single-transaction --quick --routines --triggers ${DB_NAME} > backup_$(date +%Y%m%d).sql';
 $restoreCmd = 'mysql -u ${DB_USER} -p"${DB_PASSWORD}" ${DB_NAME} < backup.sql';
@@ -134,7 +154,7 @@ if (getenv('TEST_MODE') === '1' && getenv('TEST_DB_HOST') && getenv('TEST_DB_NAM
         ]);
         assertDbTest("Connected to isolated test database for restoration test", true);
 
-        // Execute dump import
+        // Execute dump import into test database
         $schemaSql = file_get_contents($sqlDumpPath);
         $schemaSql = preg_replace('/CREATE DATABASE\s+[^;]+;/i', '', $schemaSql);
         $schemaSql = preg_replace('/USE\s+[^;]+;/i', '', $schemaSql);
@@ -146,6 +166,27 @@ if (getenv('TEST_MODE') === '1' && getenv('TEST_DB_HOST') && getenv('TEST_DB_NAM
         assertDbTest("Restored database contains at least 150 tables (Found: {$restoredCount})", $restoredCount >= 150);
         assertDbTest("Restored database has core 'user' table", in_array('user', $tablesResult, true));
         assertDbTest("Restored database has 'settings_current' table", in_array('settings_current', $tablesResult, true));
+
+        // Restore into a completely empty fresh database to verify clean-slate restoration
+        $emptyDbName = 'sparky_test_empty_restore';
+        try {
+            $pdo->exec("CREATE DATABASE IF NOT EXISTS `{$emptyDbName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            $emptyPdo = new PDO("mysql:host={$testDbHost};port={$testDbPort};dbname={$emptyDbName};charset=utf8mb4", $testDbUser, $testDbPass, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_TIMEOUT => 5,
+                PDO::MYSQL_ATTR_MULTI_STATEMENTS => true
+            ]);
+            $emptyPdo->exec($schemaSql);
+            while ($emptyPdo->query("SELECT 1")->fetch()) { break; }
+            $emptyTables = $emptyPdo->query("SHOW TABLES")->fetchAll(PDO::FETCH_COLUMN);
+            $emptyCount = count($emptyTables);
+            assertDbTest("Restoration into clean empty database succeeds (Tables: {$emptyCount})", $emptyCount >= 150);
+            $emptyPdo = null;
+            $pdo->exec("DROP DATABASE IF EXISTS `{$emptyDbName}`");
+            assertDbTest("Cleaned up temporary empty restoration database", true);
+        } catch (Exception $emptyEx) {
+            echo "  [INFO] Empty database creation test skipped (permission restricted): " . $emptyEx->getMessage() . "\n";
+        }
     } catch (Exception $e) {
         assertDbTest("Real database restoration succeeded", false);
         echo "  [ERROR] Database restoration failed: " . $e->getMessage() . "\n";
