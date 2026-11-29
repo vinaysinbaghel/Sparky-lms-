@@ -8,6 +8,14 @@ WORKDIR /var/www/sparky-lms
 # Copy application source tree for static file serving and FastCGI script checking
 COPY . /var/www/sparky-lms
 
+# Mirror public CSS and SVG theme assets to web/
+RUN mkdir -p /var/www/sparky-lms/web/css /var/www/sparky-lms/web/assets \
+    && cp -rn /var/www/sparky-lms/app/Resources/public/css/* /var/www/sparky-lms/web/css/ 2>/dev/null || true \
+    && cp -rn /var/www/sparky-lms/app/Resources/public/assets/* /var/www/sparky-lms/web/assets/ 2>/dev/null || true \
+    && mkdir -p /var/www/sparky-lms/web/css/themes/chamilo/images/et \
+    && cp -rn /var/www/sparky-lms/assets/*.svg /var/www/sparky-lms/web/css/themes/chamilo/images/et/ 2>/dev/null || true \
+    && cp -f /var/www/sparky-lms/app/Resources/public/css/themes/chamilo/images/header-logo.svg /var/www/sparky-lms/web/css/themes/chamilo/images/et/et-logo.svg 2>/dev/null || true
+
 # Copy Nginx configuration and protected routes
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/sparky-routes.inc /etc/nginx/conf.d/sparky-routes.inc

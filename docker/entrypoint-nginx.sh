@@ -46,5 +46,16 @@ if ! nginx -t -q 2>&1; then
     exit 1
 fi
 
+# 4. Ensure public theme assets and icons exist in web/
+if [ ! -f "/var/www/sparky-lms/web/css/base.css" ] && [ -d "/var/www/sparky-lms/app/Resources/public/css" ]; then
+    echo "[Sparky Nginx Gateway] Initializing missing web/css assets..."
+    mkdir -p /var/www/sparky-lms/web/css /var/www/sparky-lms/web/assets
+    cp -rn /var/www/sparky-lms/app/Resources/public/css/* /var/www/sparky-lms/web/css/ 2>/dev/null || true
+    cp -rn /var/www/sparky-lms/app/Resources/public/assets/* /var/www/sparky-lms/web/assets/ 2>/dev/null || true
+    mkdir -p /var/www/sparky-lms/web/css/themes/chamilo/images/et
+    cp -rn /var/www/sparky-lms/assets/*.svg /var/www/sparky-lms/web/css/themes/chamilo/images/et/ 2>/dev/null || true
+    cp -f /var/www/sparky-lms/app/Resources/public/css/themes/chamilo/images/header-logo.svg /var/www/sparky-lms/web/css/themes/chamilo/images/et/et-logo.svg 2>/dev/null || true
+fi
+
 echo "[Sparky Nginx Gateway] Configuration and SSL certificates verified. Launching Nginx..."
 exec "$@"

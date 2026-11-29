@@ -86,6 +86,17 @@ for dir in /var/www/sparky-lms/app/cache /var/www/sparky-lms/app/logs /var/www/s
     fi
 done
 
+# Ensure public theme assets and icons exist in web/
+if [ ! -f "/var/www/sparky-lms/web/css/base.css" ] && [ -d "/var/www/sparky-lms/app/Resources/public/css" ]; then
+    echo "[Sparky LMS] Initializing missing web/css assets..."
+    mkdir -p /var/www/sparky-lms/web/css /var/www/sparky-lms/web/assets
+    cp -rn /var/www/sparky-lms/app/Resources/public/css/* /var/www/sparky-lms/web/css/ 2>/dev/null || true
+    cp -rn /var/www/sparky-lms/app/Resources/public/assets/* /var/www/sparky-lms/web/assets/ 2>/dev/null || true
+    mkdir -p /var/www/sparky-lms/web/css/themes/chamilo/images/et
+    cp -rn /var/www/sparky-lms/assets/*.svg /var/www/sparky-lms/web/css/themes/chamilo/images/et/ 2>/dev/null || true
+    cp -f /var/www/sparky-lms/app/Resources/public/css/themes/chamilo/images/header-logo.svg /var/www/sparky-lms/web/css/themes/chamilo/images/et/et-logo.svg 2>/dev/null || true
+fi
+
 # 6. Set least-privilege permissions: only mutable directories are writable by PHP-FPM (www-data)
 # Application source code remains read-only to PHP-FPM (owned by root:root)
 chown -R www-data:www-data /var/www/sparky-lms/app/cache /var/www/sparky-lms/app/logs /var/www/sparky-lms/app/upload /var/www/sparky-lms/app/courses 2>/dev/null || true

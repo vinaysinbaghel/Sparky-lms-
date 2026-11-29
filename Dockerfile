@@ -71,7 +71,13 @@ RUN composer install \
 COPY . .
 
 # Generate optimized classmap autoloader now that source files are present
-RUN composer dump-autoload --optimize --no-scripts
+RUN composer dump-autoload --optimize --no-scripts \
+    && mkdir -p /var/www/sparky-lms/web/css /var/www/sparky-lms/web/assets \
+    && cp -rn /var/www/sparky-lms/app/Resources/public/css/* /var/www/sparky-lms/web/css/ 2>/dev/null || true \
+    && cp -rn /var/www/sparky-lms/app/Resources/public/assets/* /var/www/sparky-lms/web/assets/ 2>/dev/null || true \
+    && mkdir -p /var/www/sparky-lms/web/css/themes/chamilo/images/et \
+    && cp -rn /var/www/sparky-lms/assets/*.svg /var/www/sparky-lms/web/css/themes/chamilo/images/et/ 2>/dev/null || true \
+    && cp -f /var/www/sparky-lms/app/Resources/public/css/themes/chamilo/images/header-logo.svg /var/www/sparky-lms/web/css/themes/chamilo/images/et/et-logo.svg 2>/dev/null || true
 
 # Copy entrypoint script and configure runtime permissions
 # Source code remains strictly read-only to PHP-FPM (owned by root:root)

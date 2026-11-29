@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 60" width="320" height="60">
+  <defs>
+    <linearGradient id="sparkLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Spark Icon Badge -->
+  <rect x="0" y="5" width="50" height="50" rx="14" fill="url(#sparkLogoGrad)"/>
+  <path d="M28 14L17 31H25L22 46L33 29H25L28 14Z" fill="#FFFFFF"/>
+  
+  <!-- Brand Title -->
+  <text x="64" y="32" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="800" fill="#0F172A" letter-spacing="-0.5">Sparky</text>
+  
+  <!-- LMS Pill Badge -->
+  <rect x="156" y="15" width="42" height="20" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/>
+  <text x="177" y="29" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="800" fill="#4F46E5" letter-spacing="0.8">LMS</text>
+  
+  <!-- Subtitle -->
+  <text x="64" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#64748B" letter-spacing="0.2">Learning Management System</text>
+</svg>
