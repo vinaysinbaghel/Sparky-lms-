@@ -103,7 +103,8 @@ if (!empty($_POST['submitAuth'])) {
 if (!api_is_anonymous()) {
     $viewMode = Session::read('et_view_mode');
     if (empty($viewMode)) {
-        $viewMode = 'learner';
+        $viewMode = api_is_platform_admin() ? 'admin' : 'learner';
+        Session::write('et_view_mode', $viewMode);
     }
     $isUserView = (!api_is_platform_admin() || $viewMode === 'learner');
     if ($isUserView) {

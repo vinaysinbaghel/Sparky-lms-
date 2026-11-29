@@ -1631,7 +1631,7 @@ class Template
 
         $viewMode = ChamiloSession::read('et_view_mode');
         if (empty($viewMode)) {
-            $viewMode = 'learner'; // Default to Learner View as requested
+            $viewMode = $isPlatformAdmin ? 'admin' : 'learner';
             ChamiloSession::write('et_view_mode', $viewMode);
         }
         $user_info['view_mode'] = $viewMode;

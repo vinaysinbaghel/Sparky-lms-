@@ -32,7 +32,7 @@ function get_tabs($courseId = null)
     // Campus Homepage: In user view, homepage is user_portal.php (courses dashboard)
     $viewMode = Session::read('et_view_mode');
     if (empty($viewMode)) {
-        $viewMode = 'learner';
+        $viewMode = api_is_platform_admin() ? 'admin' : 'learner';
     }
     $isUserView = (!api_is_platform_admin() || $viewMode === 'learner');
 
@@ -387,7 +387,7 @@ function return_navigation_array()
         // My Courses: In user view, homepage is the courses tab, so mycourses is omitted
         $viewMode = Session::read('et_view_mode');
         if (empty($viewMode)) {
-            $viewMode = 'learner';
+            $viewMode = api_is_platform_admin() ? 'admin' : 'learner';
         }
         $isUserView = (!api_is_platform_admin() || $viewMode === 'learner');
 
@@ -696,7 +696,10 @@ function menuArray()
                 }
                 // When on user_portal.php (SECTION_COURSES) in user view, mark homepage as active
                 $viewMode = Session::read('et_view_mode');
-                $isUserView = (!api_is_platform_admin() || $viewMode === 'learner' || empty($viewMode));
+                if (empty($viewMode)) {
+                    $viewMode = api_is_platform_admin() ? 'admin' : 'learner';
+                }
+                $isUserView = (!api_is_platform_admin() || $viewMode === 'learner');
                 if ($GLOBALS['this_section'] == SECTION_COURSES && $isUserView && $section == SECTION_CAMPUS) {
                     $activeSection = $section;
                 }
@@ -720,7 +723,10 @@ function menuArray()
         }
     }
     $viewMode = Session::read('et_view_mode');
-    $isUserView = (!api_is_platform_admin() || $viewMode === 'learner' || empty($viewMode));
+    if (empty($viewMode)) {
+        $viewMode = api_is_platform_admin() ? 'admin' : 'learner';
+    }
+    $isUserView = (!api_is_platform_admin() || $viewMode === 'learner');
     if (!api_is_anonymous() && $isUserView) {
         unset($mainNavigation['navigation']['mycourses']);
     }

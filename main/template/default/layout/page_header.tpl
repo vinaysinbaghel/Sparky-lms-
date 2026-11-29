@@ -135,6 +135,65 @@
     background: #f8fafc !important;
     color: #0f172a !important;
 }
+/* Modern Dark Navigation Bar matching Sparky Image 2 */
+.navbar-default {
+    background: #111827 !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    margin-bottom: 24px !important;
+    border-radius: 0 !important;
+    min-height: 48px !important;
+}
+.navbar-default .navbar-brand {
+    display: none !important;
+}
+.navbar-default .navbar-nav > li > a {
+    color: #94a3b8 !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    padding: 14px 18px !important;
+    transition: all 0.15s ease !important;
+}
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+    background: #881337 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    margin: 7px 6px !important;
+    padding: 7px 16px !important;
+}
+.navbar-default .navbar-collapse {
+    border: none !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+.navbar-default .navbar-nav > .open > a,
+.navbar-default .navbar-nav > .open > a:hover,
+.navbar-default .navbar-nav > .open > a:focus {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+.navbar-default .navbar-nav .dropdown-menu {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+}
+.navbar-default .navbar-nav .dropdown-menu > li > a {
+    color: #cbd5e1 !important;
+    padding: 8px 16px !important;
+}
+.navbar-default .navbar-nav .dropdown-menu > li > a:hover {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
 </style>
 
 {% block menu %}

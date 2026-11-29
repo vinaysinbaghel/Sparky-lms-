@@ -11,6 +11,209 @@
     {% if _u.logged == 1 %}
         {% if _u.is_admin == 1 and et_view_mode == 'admin' %}
             {# ================= ADMINISTRATOR VIEW (Full Proportions - No Event Card) ================= #}
+            <style>
+            .et-hero-card-left {
+                background: linear-gradient(135deg, #4F46E5 0%, #3B82F6 45%, #6366F1 75%, #4F46E5 100%) !important;
+                border-radius: 16px !important;
+                box-shadow: 0 12px 32px rgba(79, 70, 229, 0.22) !important;
+                color: #FFFFFF !important;
+                position: relative !important;
+                overflow: hidden !important;
+            }
+            .et-hero-card-left::after {
+                content: "";
+                position: absolute;
+                right: -50px;
+                top: -70px;
+                width: 360px;
+                height: 360px;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+                border-radius: 50%;
+                pointer-events: none;
+            }
+            .et-hero-card-content {
+                position: relative;
+                z-index: 2;
+            }
+            .et-hero-card-badge {
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                background: rgba(255, 255, 255, 0.16) !important;
+                backdrop-filter: blur(8px) !important;
+                border: 1px solid rgba(255, 255, 255, 0.28) !important;
+                color: #FFFFFF !important;
+                font-weight: 700 !important;
+                letter-spacing: 0.6px !important;
+                text-transform: uppercase !important;
+                border-radius: 20px !important;
+            }
+            .et-hero-card-title {
+                font-weight: 800 !important;
+                color: #FFFFFF !important;
+                letter-spacing: -0.5px !important;
+            }
+            .et-hero-card-subtitle {
+                color: rgba(255, 255, 255, 0.92) !important;
+            }
+            .et-hero-card-actions {
+                display: flex !important;
+                align-items: center !important;
+                position: relative;
+                z-index: 2;
+            }
+            .btn-et-hero-light {
+                background: #FFFFFF !important;
+                color: #4338CA !important;
+                font-weight: 700 !important;
+                border: none !important;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+                text-decoration: none !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                transition: all 0.2s ease !important;
+            }
+            .btn-et-hero-light:hover {
+                background: #F8FAFC !important;
+                color: #3730A3 !important;
+                transform: translateY(-1px) !important;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16) !important;
+            }
+            .btn-et-hero-outline {
+                background: rgba(255, 255, 255, 0.18) !important;
+                backdrop-filter: blur(6px) !important;
+                color: #FFFFFF !important;
+                font-weight: 600 !important;
+                border: 1px solid rgba(255, 255, 255, 0.3) !important;
+                text-decoration: none !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                transition: all 0.2s ease !important;
+            }
+            .btn-et-hero-outline:hover {
+                background: rgba(255, 255, 255, 0.28) !important;
+                border-color: rgba(255, 255, 255, 0.45) !important;
+                color: #FFFFFF !important;
+                transform: translateY(-1px) !important;
+            }
+            .et-stats-grid {
+                display: grid !important;
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 18px !important;
+                margin-bottom: 28px !important;
+            }
+            @media (max-width: 991px) {
+                .et-stats-grid {
+                    grid-template-columns: repeat(2, 1fr) !important;
+                }
+            }
+            @media (max-width: 575px) {
+                .et-stats-grid {
+                    grid-template-columns: 1fr !important;
+                }
+            }
+            .et-stat-card {
+                background: #FFFFFF !important;
+                border: 1px solid #E2E8F0 !important;
+                border-radius: 14px !important;
+                padding: 20px 22px !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 16px !important;
+                text-decoration: none !important;
+                color: inherit !important;
+                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+                transition: all 0.2s ease !important;
+            }
+            .et-stat-card:hover {
+                transform: translateY(-2px) !important;
+                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08) !important;
+                border-color: #CBD5E1 !important;
+            }
+            .et-stat-icon {
+                width: 48px !important;
+                height: 48px !important;
+                border-radius: 12px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                flex-shrink: 0 !important;
+                font-size: 20px !important;
+            }
+            .et-stat-icon img {
+                width: 22px !important;
+                height: 22px !important;
+            }
+            .et-stat-icon.red {
+                background: #EFF6FF !important;
+                border: 1px solid #DBEAFE !important;
+                color: #3B82F6 !important;
+            }
+            .et-stat-icon.blue {
+                background: #EEF2FF !important;
+                border: 1px solid #E0E7FF !important;
+                color: #4F46E5 !important;
+            }
+            .et-stat-icon.emerald {
+                background: #ECFDF5 !important;
+                border: 1px solid #D1FAE5 !important;
+                color: #10B981 !important;
+            }
+            .et-stat-icon.amber {
+                background: #FFFBEB !important;
+                border: 1px solid #FEF3C7 !important;
+                color: #F59E0B !important;
+            }
+            .et-stat-info {
+                display: flex !important;
+                flex-direction: column !important;
+                min-width: 0 !important;
+            }
+            .et-stat-value {
+                font-size: 26px !important;
+                font-weight: 800 !important;
+                color: #0F172A !important;
+                line-height: 1.1 !important;
+                letter-spacing: -0.5px !important;
+            }
+            .et-stat-label {
+                font-size: 13px !important;
+                font-weight: 500 !important;
+                color: #64748B !important;
+                margin-top: 4px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+            .et-admin-drawer-trigger {
+                position: fixed !important;
+                bottom: 26px !important;
+                left: 24px !important;
+                z-index: 9999 !important;
+                background: #0B1120 !important;
+                color: #FFFFFF !important;
+                border: 1px solid rgba(255, 255, 255, 0.18) !important;
+                border-radius: 30px !important;
+                padding: 10px 20px !important;
+                font-weight: 700 !important;
+                font-size: 13px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 10px !important;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+                cursor: pointer !important;
+                transition: all 0.2s ease !important;
+                outline: none !important;
+            }
+            .et-admin-drawer-trigger:hover {
+                background: #111827 !important;
+                transform: translateY(-2px) !important;
+                box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45) !important;
+                color: #FFFFFF !important;
+            }
+            </style>
             <div class="row" style="margin-bottom: 24px;">
                 <div class="col-xs-12">
                     <div class="et-hero-card-left" style="min-height: 220px; padding: 36px 42px; margin-bottom: 24px;">

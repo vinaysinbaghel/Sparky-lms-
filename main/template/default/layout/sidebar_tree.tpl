@@ -152,6 +152,164 @@
 </div>
 <div id="et-admin-drawer-backdrop" class="et-admin-drawer-backdrop" onclick="closeEtAdminDrawer()"></div>
 
+<style>
+.et-admin-drawer {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 310px !important;
+    height: 100vh !important;
+    background: #0B1120 !important;
+    color: #E2E8F0 !important;
+    z-index: 100000 !important;
+    overflow-y: auto !important;
+    padding: 24px 20px !important;
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.5) !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.et-admin-drawer.open {
+    transform: translateX(0) !important;
+}
+.et-admin-drawer-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(4px) !important;
+    z-index: 99999 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease !important;
+}
+.et-admin-drawer-backdrop.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+.et-admin-drawer-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 16px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.et-drawer-title {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    color: #FFFFFF !important;
+}
+.et-drawer-close {
+    background: none !important;
+    border: none !important;
+    color: #94A3B8 !important;
+    font-size: 26px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: color 0.2s !important;
+}
+.et-drawer-close:hover {
+    color: #FFFFFF !important;
+}
+.gf-brand-dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: #3B82F6 !important;
+    box-shadow: 0 0 10px #3B82F6, 0 0 4px #60A5FA !important;
+    display: inline-block !important;
+}
+.gf-sidebar-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+.gf-nav-group-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 12px 14px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    color: #94A3B8 !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    transition: all 0.2s !important;
+    user-select: none !important;
+}
+.gf-nav-group-header:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #FFFFFF !important;
+}
+.gf-header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+.gf-header-left i {
+    font-size: 15px !important;
+    color: #818CF8 !important;
+}
+.gf-group-chevron {
+    font-size: 11px !important;
+    color: #64748B !important;
+    transition: transform 0.2s !important;
+}
+.gf-nav-group.collapsed .gf-group-chevron {
+    transform: rotate(-90deg) !important;
+}
+.gf-nav-group.collapsed .gf-nav-tree-list {
+    display: none !important;
+}
+.gf-nav-tree-list {
+    list-style: none !important;
+    margin: 4px 0 12px 0 !important;
+    padding: 0 0 0 18px !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+    margin-left: 20px !important;
+}
+.gf-nav-tree-item {
+    position: relative !important;
+    margin: 5px 0 !important;
+}
+.gf-nav-tree-item::before {
+    content: "" !important;
+    position: absolute !important;
+    left: -18px !important;
+    top: 50% !important;
+    width: 12px !important;
+    height: 1px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+.gf-nav-tree-link {
+    color: #94A3B8 !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    display: block !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    transition: all 0.15s !important;
+}
+.gf-nav-tree-link:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+.gf-add-link {
+    color: #818CF8 !important;
+    font-weight: 600 !important;
+}
+.gf-add-link:hover {
+    color: #A5B4FC !important;
+}
+</style>
+
 <script>
 function openEtAdminDrawer() {
     var drawer = document.getElementById('et-admin-drawer');
