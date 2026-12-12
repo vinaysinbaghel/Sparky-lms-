@@ -691,7 +691,9 @@ class Template
     {
         global $disable_js_and_css_files;
         // Base CSS
-        $css[] = api_get_cdn_path(api_get_path(WEB_CSS_PATH).'base.css');
+        $baseCssSysPath = api_get_path(SYS_CSS_PATH).'base.css';
+        $baseCssVersion = is_file($baseCssSysPath) ? '?v='.filemtime($baseCssSysPath) : '';
+        $css[] = api_get_cdn_path(api_get_path(WEB_CSS_PATH).'base.css').$baseCssVersion;
 
         if ($this->show_learnpath) {
             $css[] = api_get_cdn_path(api_get_path(WEB_CSS_PATH).'scorm.css');
@@ -708,7 +710,9 @@ class Template
             }
         }
 
-        $css[] = api_get_cdn_path(api_get_path(WEB_CSS_PATH).$this->themeDir.'default.css');
+        $defaultCssSysPath = api_get_path(SYS_CSS_PATH).$this->themeDir.'default.css';
+        $defaultCssVersion = is_file($defaultCssSysPath) ? '?v='.filemtime($defaultCssSysPath) : '';
+        $css[] = api_get_cdn_path(api_get_path(WEB_CSS_PATH).$this->themeDir.'default.css').$defaultCssVersion;
         $css[] = api_get_cdn_path(ChamiloApi::getEditorBlockStylePath());
 
         $css_file_to_string = null;
