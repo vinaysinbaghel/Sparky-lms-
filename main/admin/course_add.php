@@ -44,7 +44,7 @@ while ($row = Database::fetch_assoc($resTeachers)) {
 }
 
 // Fetch all course categories
-$allCategories = CourseCategory::get_categories();
+$allCategories = \CourseCategory::getAllCategories();
 if (empty($allCategories)) {
     $sqlCats = "SELECT id, name, code FROM $categoryTable ORDER BY name ASC";
     $resCats = Database::query($sqlCats);

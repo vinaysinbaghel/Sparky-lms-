@@ -1111,13 +1111,13 @@ a:focus {
   color: #FFFFFF !important;
 }
 
-.gf-sidebar-nav {
+#et-admin-drawer .gf-sidebar-nav {
   display: flex !important;
   flex-direction: column !important;
   gap: 6px !important;
 }
 
-.gf-nav-group-header {
+#et-admin-drawer .gf-nav-group-header {
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
@@ -1131,49 +1131,49 @@ a:focus {
   user-select: none !important;
 }
 
-.gf-nav-group-header:hover {
+#et-admin-drawer .gf-nav-group-header:hover {
   background: rgba(255, 255, 255, 0.05) !important;
   color: #FFFFFF !important;
 }
 
-.gf-header-left {
+#et-admin-drawer .gf-header-left {
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
 }
 
-.gf-header-left i {
+#et-admin-drawer .gf-header-left i {
   font-size: 15px !important;
   color: #818CF8 !important;
 }
 
-.gf-group-chevron {
+#et-admin-drawer .gf-group-chevron {
   font-size: 11px !important;
   color: #64748B !important;
   transition: transform 0.2s !important;
 }
 
-.gf-nav-group.collapsed .gf-group-chevron {
+#et-admin-drawer .gf-nav-group.collapsed .gf-group-chevron {
   transform: rotate(-90deg) !important;
 }
 
-.gf-nav-group.collapsed .gf-nav-tree-list {
+#et-admin-drawer .gf-nav-group.collapsed .gf-nav-tree-list {
   display: none !important;
 }
 
-.gf-nav-tree-list {
+#et-admin-drawer .gf-nav-tree-list {
   list-style: none !important;
   margin: 4px 0 12px 20px !important;
   padding: 0 0 0 18px !important;
   border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
-.gf-nav-tree-item {
+#et-admin-drawer .gf-nav-tree-item {
   position: relative !important;
   margin: 5px 0 !important;
 }
 
-.gf-nav-tree-item::before {
+#et-admin-drawer .gf-nav-tree-item::before {
   content: "" !important;
   position: absolute !important;
   left: -18px !important;
@@ -1183,7 +1183,7 @@ a:focus {
   background: rgba(255, 255, 255, 0.1) !important;
 }
 
-.gf-nav-tree-link {
+#et-admin-drawer .gf-nav-tree-link {
   color: #94A3B8 !important;
   text-decoration: none !important;
   font-size: 13px !important;
@@ -1194,17 +1194,17 @@ a:focus {
   transition: all 0.15s !important;
 }
 
-.gf-nav-tree-link:hover {
+#et-admin-drawer .gf-nav-tree-link:hover {
   color: #FFFFFF !important;
   background: rgba(255, 255, 255, 0.06) !important;
 }
 
-.gf-add-link {
+#et-admin-drawer .gf-add-link {
   color: #818CF8 !important;
   font-weight: 600 !important;
 }
 
-.gf-add-link:hover {
+#et-admin-drawer .gf-add-link:hover {
   color: #A5B4FC !important;
 }
 
